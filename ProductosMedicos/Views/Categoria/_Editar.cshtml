@@ -1,0 +1,13 @@
+@model ProductosMedicos.BLL.Dtos.CategoriaDto
+
+@*
+    TODO (parte "CRUD Categorías"): modal de edición de categoría.
+    Elementos esperados por categoria.js:
+      - <div class="modal fade" id="modalEditarCategoria"> ... </div>
+      - <form id="formEditarCategoria" asp-action="UpdateCategoria" asp-controller="Categoria" method="post">
+      - @Html.AntiForgeryToken()  +  <input type="hidden" asp-for="Id" />
+      - Campos con asp-for / asp-validation-for:  Nombre (input)  y  Descripcion (textarea).
+      - Botón  <button id="btnEditarCategoria">  que dispara la actualización por AJAX.
+    IMPORTANTE: en Index, renderizar _Editar ANTES que _Crear (el JS depende de ese orden
+    porque ambos formularios comparten los ids de los campos).
+*@

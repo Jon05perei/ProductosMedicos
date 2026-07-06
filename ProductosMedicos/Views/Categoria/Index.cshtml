@@ -1,0 +1,22 @@
+@using ProductosMedicos.BLL.Dtos;
+@model List<CategoriaDto>
+@{
+    ViewData["Title"] = "Mantenimiento de Categorías";
+}
+
+<link rel="stylesheet" href="~/css/categoria.css" asp-append-version="true" />
+
+@*
+    TODO (parte "CRUD Categorías"): construir la pantalla de mantenimiento.
+    Estructura sugerida (seguir el patrón de vistas del proyecto):
+      - Encabezado con el título y un botón "Nueva Categoría" que abra el modal de crear.
+      - Tarjeta con la tabla  <table id="tblCategoria">  con columnas: Id, Nombre, Descripción, Acciones.
+      - Incluir los modales al final del contenedor:
+            @* @await Html.PartialAsync("_Editar") *@
+            @* @await Html.PartialAsync("_Crear")  *@
+*@
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/categoria.js" asp-append-version="true"></script>
+}

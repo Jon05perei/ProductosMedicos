@@ -1,0 +1,11 @@
+@model ProductosMedicos.BLL.Dtos.CategoriaDto
+
+@*
+    TODO (parte "CRUD Categorías"): modal de creación de categoría.
+    Elementos esperados por categoria.js:
+      - <div class="modal fade" id="modalCrearCategoria"> ... </div>
+      - <form id="formCrearCategoria" asp-action="CreateCategoria" asp-controller="Categoria" method="post">
+      - @Html.AntiForgeryToken()  +  <input type="hidden" asp-for="Id" />
+      - Campos con asp-for / asp-validation-for:  Nombre (input)  y  Descripcion (textarea).
+      - Botón  <button id="btnGuardarCategoria">  que dispara el guardado por AJAX.
+*@
