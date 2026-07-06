@@ -4,7 +4,6 @@ using ProductosMedicos.BLL.Services.Categoria;
 
 namespace ProductosMedicos.Controllers
 {
-    
     public class CategoriaController : Controller
     {
         private readonly ICategoriaServicio _categoriaServicio;
@@ -14,39 +13,42 @@ namespace ProductosMedicos.Controllers
             _categoriaServicio = categoriaServicio;
         }
 
-       
         public IActionResult Index()
         {
             return View();
         }
 
-        public Task<IActionResult> GetCategorias()
+        public async Task<IActionResult> GetCategorias()
         {
-       
-            throw new NotImplementedException();
+            var respuesta = await _categoriaServicio.GetCategorias();
+            return Json(respuesta);
         }
 
-        public Task<IActionResult> CreateCategoria(CategoriaDto categoria)
+        public async Task<IActionResult> GetCategoriaById(int id)
         {
-    
-            throw new NotImplementedException();
+            var respuesta = await _categoriaServicio.GetCategoriaById(id);
+            return Json(respuesta);
         }
 
-        public Task<IActionResult> GetCategoriaById(int id)
+        [HttpPost]
+        public async Task<IActionResult> CreateCategoria(CategoriaDto categoria)
         {
-            throw new NotImplementedException();
+            var respuesta = await _categoriaServicio.CreateCategoria(categoria);
+            return Json(respuesta);
         }
 
-        public Task<IActionResult> UpdateCategoria(CategoriaDto categoria)
+        [HttpPost]
+        public async Task<IActionResult> UpdateCategoria(CategoriaDto categoria)
         {
-          
-            throw new NotImplementedException();
+            var respuesta = await _categoriaServicio.UpdateCategoria(categoria);
+            return Json(respuesta);
         }
 
-        public Task<IActionResult> DeleteCategoria(int id)
+        [HttpDelete]
+        public async Task<IActionResult> DeleteCategoria(int id)
         {
-         
-            throw new NotImplementedException();
+            var respuesta = await _categoriaServicio.DeleteCategoria(id);
+            return Json(respuesta);
         }
     }
 }

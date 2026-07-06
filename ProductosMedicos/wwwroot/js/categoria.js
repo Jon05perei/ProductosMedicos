@@ -1,43 +1,132 @@
-// ESQUELETO (parte "CRUD Categorías").
-// La estructura del módulo ya está lista; falta implementar cada método (ver TODO).
-// Patrón del proyecto: DataTables para listar, modales Bootstrap para crear/editar,
-// SweetAlert para mensajes y jQuery AJAX contra el controlador.
 (() => {
-
     const Categoria = {
         tabla: null,
+
         init() {
             this.inicializarTabla();
             this.registrarEventos();
         },
+
         inicializarTabla() {
-            // TODO: inicializar DataTable sobre #tblCategoria con ajax a 'Categoria/GetCategorias'
-            //       (dataSrc: 'dato') y columnas: id, nombre, descripcion y acciones (editar/eliminar).
+            this.tabla = $('#tblCategoria').DataTable({
+                ajax: {
+                    url: 'Categoria/GetCategorias',
+                    type: 'GET',
+                    dataSrc: 'dato'
+                },
+                columns: [
+                    { data: 'id' },
+                    { data: 'nombre' },
+                    { data: 'descripcion' },
+                    {
+                        data: null,
+                        orderable: false,
+                        render: (data, type, row) => `
+                            <button class="btn btn-sm btn-primary btn-editar" data-id="${row.id}">Editar</button>
+                            <button class="btn btn-sm btn-danger btn-eliminar" data-id="${row.id}">Eliminar</button>
+                        `
+                    }
+                ],
+                language: {
+                    url: 'https://cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json'
+                }
+            });
         },
+
         registrarEventos() {
-            // TODO: registrar los eventos de los botones:
-            //       - .btn-editar  -> cargarCategoria(id)
-            //       - .btn-eliminar -> eliminarCategoria(id)
-            //       - #btnGuardarCategoria -> guardarCategoria()
-            //       - #btnEditarCategoria  -> editarCategoria()
+            $('#tblCategoria').on('click', '.btn-editar', function () {
+                Categoria.cargarCategoria($(this).data('id'));
+            });
+
+            $('#tblCategoria').on('click', '.btn-eliminar', function () {
+                Categoria.eliminarCategoria($(this).data('id'));
+            });
+
+            $('#btnGuardarCategoria').on('click', () => Categoria.guardarCategoria());
+            $('#btnEditarCategoria').on('click', () => Categoria.editarCategoria());
+
+            $('#modalCrearCategoria').on('hidden.bs.modal', function () {
+                $('#formCrearCategoria')[0].reset();
+            });
         },
+
         guardarCategoria() {
-            // TODO: validar #formCrearCategoria y enviarlo por AJAX (POST) a CreateCategoria;
-            //       si respuesta.esCorrecto, cerrar modal, recargar tabla y mostrar SweetAlert de éxito.
+            const form = $('#formCrearCategoria');
+            if (!form.valid()) return;
+            $.ajax({
+                url: form.attr('action'),
+                type: 'POST',
+                data: form.serialize(),
+                success(respuesta) {
+                    if (respuesta.esCorrecto) {
+                        $('#modalCrearCategoria').modal('hide');
+                        form[0].reset();
+                        Categoria.tabla.ajax.reload();
+                        Swal.fire('Correcto', respuesta.mensaje, 'success');
+                    } else {
+                        Swal.fire('Error', respuesta.mensaje, 'error');
+                    }
+                }
+            });
         },
+
         editarCategoria() {
-            // TODO: validar #formEditarCategoria y enviarlo por AJAX (POST) a UpdateCategoria.
+            const form = $('#formEditarCategoria');
+            if (!form.valid()) return;
+            $.ajax({
+                url: form.attr('action'),
+                type: 'POST',
+                data: form.serialize(),
+                success(respuesta) {
+                    if (respuesta.esCorrecto) {
+                        $('#modalEditarCategoria').modal('hide');
+                        Categoria.tabla.ajax.reload();
+                        Swal.fire('Correcto', respuesta.mensaje, 'success');
+                    } else {
+                        Swal.fire('Error', respuesta.mensaje, 'error');
+                    }
+                }
+            });
         },
+
         eliminarCategoria(id) {
-            // TODO: confirmar con SweetAlert y, si se confirma, llamar por AJAX (DELETE)
-            //       a /Categoria/DeleteCategoria?id=... y recargar la tabla.
+            Swal.fire({
+                title: '¿Estás seguro?',
+                text: 'Esta acción eliminará la categoría permanentemente.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Sí, eliminar',
+                cancelButtonText: 'Cancelar'
+            }).then(result => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        url: `/Categoria/DeleteCategoria?id=${id}`,
+                        type: 'DELETE',
+                        success(respuesta) {
+                            if (respuesta.esCorrecto) {
+                                Categoria.tabla.ajax.reload();
+                                Swal.fire('Eliminado', 'Categoría eliminada correctamente', 'success');
+                            } else {
+                                Swal.fire('Error', respuesta.mensaje, 'error');
+                            }
+                        }
+                    });
+                }
+            });
         },
+
         cargarCategoria(id) {
-            // TODO: obtener la categoría por id (/Categoria/GetCategoriaById?id=...),
-            //       pintar los datos en el formulario de edición y mostrar #modalEditarCategoria.
+            $.get(`/Categoria/GetCategoriaById?id=${id}`, function (resultado) {
+                if (resultado.esCorrecto) {
+                    const d = resultado.dato;
+                    $('#formEditarCategoria input[name="Id"]').val(d.id);
+                    $('#formEditarCategoria input[name="Nombre"]').val(d.nombre);
+                    $('#formEditarCategoria textarea[name="Descripcion"]').val(d.descripcion);
+                    $('#modalEditarCategoria').modal('show');
+                }
+            });
         }
     };
 
     $(document).ready(() => Categoria.init());
-
 })();

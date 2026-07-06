@@ -2,5 +2,5 @@
 
 namespace ProductosMedicos.Middleware
 {
-    public record ExceptionResponse(HttpStatusCode StatusCode,string description); /
+    public record ExceptionResponse(HttpStatusCode StatusCode, string Description);
 }

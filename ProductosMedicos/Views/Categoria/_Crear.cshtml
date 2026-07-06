@@ -1,11 +1,32 @@
 @model ProductosMedicos.BLL.Dtos.CategoriaDto
 
-@*
-    TODO (parte "CRUD Categorías"): modal de creación de categoría.
-    Elementos esperados por categoria.js:
-      - <div class="modal fade" id="modalCrearCategoria"> ... </div>
-      - <form id="formCrearCategoria" asp-action="CreateCategoria" asp-controller="Categoria" method="post">
-      - @Html.AntiForgeryToken()  +  <input type="hidden" asp-for="Id" />
-      - Campos con asp-for / asp-validation-for:  Nombre (input)  y  Descripcion (textarea).
-      - Botón  <button id="btnGuardarCategoria">  que dispara el guardado por AJAX.
-*@
+<div class="modal fade" id="modalCrearCategoria" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Nueva Categoría</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="formCrearCategoria" asp-action="CreateCategoria" asp-controller="Categoria" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" />
+                    <div class="mb-3">
+                        <label asp-for="Nombre" class="form-label"></label>
+                        <input asp-for="Nombre" class="form-control" />
+                        <span asp-validation-for="Nombre" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Descripcion" class="form-label"></label>
+                        <textarea asp-for="Descripcion" class="form-control" rows="3"></textarea>
+                        <span asp-validation-for="Descripcion" class="text-danger"></span>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" id="btnGuardarCategoria">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>
