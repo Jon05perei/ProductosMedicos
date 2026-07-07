@@ -9,11 +9,16 @@ namespace ProductosMedicos.BLL.Services.Categoria
     {
         private readonly IMapper _mapper;
         private readonly IRepositorioGenerico<DAL.Entidades.Categoria> _repositorioGenerico;
+        private readonly IRepositorioGenerico<DAL.Entidades.Producto> _repositorioProducto;
 
-        public CategoriaServicio(IMapper mapper, IRepositorioGenerico<DAL.Entidades.Categoria> repositorioGenerico)
+        public CategoriaServicio(
+            IMapper mapper,
+            IRepositorioGenerico<DAL.Entidades.Categoria> repositorioGenerico,
+            IRepositorioGenerico<DAL.Entidades.Producto> repositorioProducto)
         {
             _mapper = mapper;
             _repositorioGenerico = repositorioGenerico;
+            _repositorioProducto = repositorioProducto;
         }
 
         public async Task<Respuesta<List<CategoriaDto>>> GetCategorias()
@@ -114,6 +119,19 @@ namespace ProductosMedicos.BLL.Services.Categoria
         public async Task<Respuesta<CategoriaDto>> DeleteCategoria(int id)
         {
             var respuesta = new Respuesta<CategoriaDto>();
+
+            // Regla de negocio: no se puede eliminar una categoría que tenga
+            // productos asociados. Se protege la integridad referencial y se
+            // evita que SQLite lance FOREIGN KEY constraint failed.
+            var tieneProductos = await _repositorioProducto.BuscarAsync(p => p.Fkcategoria == id);
+            if (tieneProductos != null)
+            {
+                respuesta.esCorrecto = false;
+                respuesta.mensaje = "No se puede eliminar la categoría porque tiene productos asociados";
+                respuesta.codigo = 400;
+                return respuesta;
+            }
+
             _repositorioGenerico.EliminarAsync(id);
 
             if (!await _repositorioGenerico.SaveChangesAsync())

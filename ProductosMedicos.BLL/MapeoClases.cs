@@ -12,11 +12,18 @@ namespace ProductosMedicos.BLL
             // Mapeo entre la entidad Categoria y su DTO (ida y vuelta).
             CreateMap<DAL.Entidades.Categoria, Dtos.CategoriaDto>().ReverseMap();
 
-            // NOTA (parte "CRUD Productos"): agregar aquí el mapeo de Producto, por ejemplo:
-            // CreateMap<DAL.Entidades.Producto, Dtos.ProductoDto>()
-            //     .ForMember(dest => dest.Categoria, opt => opt.MapFrom(src => src.FkcategoriaNavigation))
-            //     .ReverseMap()
-            //     .ForMember(dest => dest.Fkcategoria, opt => opt.MapFrom(src => src.Categoria != null ? src.Categoria.Id : src.Fkcategoria));
+            // Mapeo Producto → ProductoDto (para lecturas)
+            // NombreCategoria se llena leyendo la navegación FkcategoriaNavigation.
+            CreateMap<DAL.Entidades.Producto, Dtos.ProductoDto>()
+                .ForMember(dest => dest.NombreCategoria,
+                           opt => opt.MapFrom(src => src.FkcategoriaNavigation != null
+                                                    ? src.FkcategoriaNavigation.Nombre
+                                                    : string.Empty));
+
+            // Mapeo ProductoDto → Producto (para escrituras)
+            
+            CreateMap<Dtos.ProductoDto, DAL.Entidades.Producto>()
+                .ForMember(dest => dest.FkcategoriaNavigation, opt => opt.Ignore());
         }
     }
 }

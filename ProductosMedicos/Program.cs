@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using ProductosMedicos.BLL;
 using ProductosMedicos.BLL.Services.Categoria;
+using ProductosMedicos.BLL.Services.Producto;
 using ProductosMedicos.DAL.Data;
 using ProductosMedicos.DAL.Repositorios.Generico;
 using ProductosMedicos.Middleware;
@@ -21,8 +22,7 @@ builder.Services.AddScoped(typeof(IRepositorioGenerico<>), typeof(RepositorioGen
 
 // Servicios de negocio
 builder.Services.AddScoped<ICategoriaServicio, CategoriaServicio>();
-// NOTA (parte "CRUD Productos"): registrar aquí el servicio de productos:
-// builder.Services.AddScoped<IProductoServicio, ProductoServicio>();
+builder.Services.AddScoped<IProductoServicio, ProductoServicio>();
 
 // Servicios de terceros
 builder.Services.AddAutoMapper(cfg => { }, typeof(MapeoClases));

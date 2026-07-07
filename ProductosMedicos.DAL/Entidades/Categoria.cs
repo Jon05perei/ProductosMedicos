@@ -11,7 +11,7 @@ public partial class Categoria
 
     public string Descripcion { get; set; } = null!;
 
-    // NOTA (parte "CRUD Productos"): al crear la entidad Producto, agregar aquí la navegación
-    // inversa (una categoría agrupa muchos productos):
-    // public virtual ICollection<Producto> Productos { get; set; } = new List<Producto>();
+    // Navegación inversa: una categoría agrupa muchos productos.
+    // Es la contraparte de "FkcategoriaNavigation" en Producto.
+    public virtual ICollection<Producto> Productos { get; set; } = new List<Producto>();
 }
